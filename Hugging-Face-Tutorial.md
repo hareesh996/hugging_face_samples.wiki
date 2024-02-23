@@ -43,6 +43,14 @@ The pretraining of decoder models usually revolves around predicting the next wo
 
 These models are best suited for tasks involving text generation.
 
+## Sequence to Sequence Models
+
+Encoder-decoder models (also called sequence-to-sequence models) use both parts of the Transformer architecture. At each stage, the attention layers of the encoder can access all the words in the initial sentence, whereas the attention layers of the decoder can only access the words positioned before a given word in the input.
+
+``
+The pretraining of these models can be done using the objectives of encoder or decoder models, but usually involves something a bit more complex. For instance, [T5](https://huggingface.co/t5-base) is pretrained by replacing random spans of text (that can contain several words) with a single mask special word, and the objective is then to predict the text that this mask word replaces.
+``
+
 
 
 
